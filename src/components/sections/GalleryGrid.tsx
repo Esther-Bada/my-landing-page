@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
+import { motion } from 'framer-motion'
 
 interface GalleryItem {
   id: number
@@ -47,13 +48,17 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       {/* ── Masonry grid ── */}
       <div className="columns-2 md:columns-3 gap-3">
         {items.map((item, index) => (
-          <button
+          <motion.button
             key={item.id}
             className={`break-inside-avoid mb-3 block w-full relative overflow-hidden group cursor-pointer ${
               item.tall ? 'aspect-[3/4]' : 'aspect-square'
             }`}
             onClick={() => setOpen(index)}
             aria-label={`View ${item.label}`}
+            initial={{ opacity: 0, scale: 0.88 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-30px' }}
+            transition={{ duration: 0.65, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Image with zoom on hover */}
             <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
@@ -82,7 +87,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 {item.sub}
               </p>
             </div>
-          </button>
+          </motion.button>
         ))}
       </div>
 

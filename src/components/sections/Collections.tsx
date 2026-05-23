@@ -1,4 +1,7 @@
+'use client'
+
 import Image from 'next/image'
+import { motion } from 'framer-motion'
 import FadeIn from '@/components/ui/FadeIn'
 
 const collections = [
@@ -67,49 +70,60 @@ export default function Collections() {
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {/* Mobile: horizontal snap-scroll / Desktop: staggered grid */}
+        <div
+          className="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6 pb-6
+                      md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:overflow-x-visible md:items-start"
+        >
           {collections.map((col, i) => (
-            <FadeIn key={col.name} delay={i * 0.12}>
-              <div className={`${col.wrapperBg} p-8 lg:p-10 flex flex-col relative overflow-hidden group h-full`}>
-                {/* Decorative ring */}
-                <div
-                  className={`absolute top-0 right-0 w-48 h-48 rounded-full border ${col.ringBorder} -translate-y-1/2 translate-x-1/2 opacity-50 pointer-events-none`}
-                />
+            <motion.div
+              key={col.name}
+              className={`snap-start shrink-0 w-[82vw] sm:w-[58vw] md:w-auto
+                          ${i === 1 ? 'md:mt-20' : ''}
+                          ${col.wrapperBg} p-8 lg:p-10 flex flex-col relative overflow-hidden group`}
+              initial={{ opacity: 0, x: i % 2 === 0 ? -80 : 80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {/* Decorative ring */}
+              <div
+                className={`absolute top-0 right-0 w-48 h-48 rounded-full border ${col.ringBorder} -translate-y-1/2 translate-x-1/2 opacity-50 pointer-events-none`}
+              />
 
-                {/* Collection photo with hover zoom */}
-                <div className={`aspect-[4/3] mb-8 relative overflow-hidden border ${col.imageBorder}`}>
-                  <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
-                    <Image
-                      src={col.image}
-                      alt={col.name}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  </div>
+              {/* Collection photo */}
+              <div className={`aspect-[4/3] mb-8 relative overflow-hidden border ${col.imageBorder}`}>
+                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
+                  <Image
+                    src={col.image}
+                    alt={col.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 82vw, 33vw"
+                  />
                 </div>
-
-                {/* Badge */}
-                <span className={`inline-block self-start px-3 py-1 text-[10px] font-sans tracking-widest uppercase mb-4 ${col.badgeBg}`}>
-                  {col.tagline}
-                </span>
-
-                <h3 className={`font-serif text-3xl mb-3 ${col.heading}`}>{col.name}</h3>
-                <p className={`font-sans text-sm leading-relaxed mb-6 flex-1 ${col.body}`}>
-                  {col.description}
-                </p>
-                <p className={`font-sans text-[10px] tracking-widest uppercase mb-8 ${col.detail}`}>
-                  {col.palette}
-                </p>
-
-                <a
-                  href="#contact"
-                  className={`font-sans text-xs tracking-widest uppercase border px-6 py-3 self-start transition-colors duration-300 ${col.cta}`}
-                >
-                  Shop Now
-                </a>
               </div>
-            </FadeIn>
+
+              {/* Badge */}
+              <span className={`inline-block self-start px-3 py-1 text-[10px] font-sans tracking-widest uppercase mb-4 ${col.badgeBg}`}>
+                {col.tagline}
+              </span>
+
+              <h3 className={`font-serif text-3xl mb-3 ${col.heading}`}>{col.name}</h3>
+              <p className={`font-sans text-sm leading-relaxed mb-6 flex-1 ${col.body}`}>
+                {col.description}
+              </p>
+              <p className={`font-sans text-[10px] tracking-widest uppercase mb-8 ${col.detail}`}>
+                {col.palette}
+              </p>
+
+              <a
+                href="#contact"
+                className={`font-sans text-xs tracking-widest uppercase border px-6 py-3 self-start transition-colors duration-300 ${col.cta}`}
+              >
+                Shop Now
+              </a>
+            </motion.div>
           ))}
         </div>
       </div>

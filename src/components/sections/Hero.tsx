@@ -1,17 +1,44 @@
+'use client'
+
+import { motion } from 'framer-motion'
+
+function AnimatedLine({
+  text,
+  className,
+  baseDelay = 0,
+}: {
+  text: string
+  className?: string
+  baseDelay?: number
+}) {
+  return (
+    <span className={className} aria-label={text}>
+      {text.split('').map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 64 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.65,
+            delay: baseDelay + i * 0.032,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="inline-block"
+        >
+          {char === ' ' ? ' ' : char}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center bg-adire-dark overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-end bg-adire-dark overflow-hidden"
     >
-      {/*
-        Background: replace with a Next.js <Image> component.
-        Suggested: editorial shot of a model in Adire/Ankara/Asooke with dramatic lighting.
-        Add className="object-cover" and fill prop.
-      */}
-
-      {/* ── Textile pattern overlay (Adire resist-dye + woven thread suggestion) ── */}
-      {/* Dot grid — evokes circular Adire tie-dye resist marks */}
+      {/* Adire dot grid */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -21,7 +48,7 @@ export default function Hero() {
           backgroundSize: '28px 28px',
         }}
       />
-      {/* Diagonal golden threads — suggests Asooke woven warp */}
+      {/* Diagonal gold threads */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
@@ -30,60 +57,85 @@ export default function Hero() {
             'repeating-linear-gradient(60deg, rgba(212,160,32,0.05) 0px, rgba(212,160,32,0.05) 1px, transparent 1px, transparent 28px)',
         }}
       />
-      {/* Vignette — keeps focus on the text */}
-      <div className="absolute inset-0 bg-gradient-to-r from-adire-dark via-adire-dark/80 to-transparent pointer-events-none" />
+      {/* Vignette */}
+      <div className="absolute inset-0 bg-gradient-to-t from-adire-dark via-adire-dark/50 to-adire-dark/20 pointer-events-none" />
 
-      {/* ── Geometric Adire ring decorations ── */}
+      {/* Geometric rings — top right corner */}
       <div className="absolute top-0 right-0 w-[640px] h-[640px] rounded-full border border-gold/10 -translate-y-1/3 translate-x-1/3 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-[420px] h-[420px] rounded-full border border-ankara/12 -translate-y-1/3 translate-x-1/3 pointer-events-none" />
-      <div className="absolute top-0 right-0 w-[220px] h-[220px] rounded-full bg-ankara/8 -translate-y-1/3 translate-x-1/3 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[420px] h-[420px] rounded-full border border-ankara/10 -translate-y-1/3 translate-x-1/3 pointer-events-none" />
 
-      {/* Fabric colour strip — desktop only */}
-      <div aria-hidden="true" className="hidden lg:block absolute right-0 top-0 bottom-0 w-56 pointer-events-none">
-        <div className="absolute inset-0 flex flex-col">
-          <div className="flex-1 bg-adire/50" />
-          <div className="flex-1 bg-ankara/40" />
-          <div className="flex-1 bg-gold/35" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-adire-dark via-adire-dark/60 to-transparent" />
-      </div>
+      {/* Eyebrow label */}
+      <motion.p
+        className="eyebrow text-gold absolute top-28 left-6 lg:left-12"
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      >
+        Adire · Ankara · Asooke
+      </motion.p>
 
-      {/* Bottom gradient accent — the three fabric colours */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-adire via-ankara to-gold" />
-
-      {/* ── Main content ── */}
-      <div className="relative section-container py-32 md:py-0">
-        <p className="eyebrow text-gold mb-6">Adire · Ankara · Asooke</p>
-
-        <h1 className="font-serif leading-none mb-8">
-          <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-ivory">
-            Wear Your Culture,
+      {/* Main editorial headline */}
+      <div className="relative section-container pb-16 md:pb-28 pt-44">
+        <h1
+          className="font-serif leading-[0.88] tracking-tight mb-14 select-none"
+          style={{ fontSize: 'clamp(52px, 9vw, 140px)' }}
+        >
+          {/* Line 1 — left aligned, ivory */}
+          <span className="block text-left">
+            <AnimatedLine text="Wear Your Culture," className="text-ivory" baseDelay={0.3} />
           </span>
-          <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-gold italic">
-            Own Your Style
+          {/* Line 2 — right aligned, gold italic */}
+          <span className="block text-right mt-2">
+            <AnimatedLine text="Own Your Style" className="text-gold italic" baseDelay={0.95} />
           </span>
         </h1>
 
-        <p className="font-sans text-ivory/60 text-base md:text-lg max-w-xl mb-10 leading-relaxed">
-          SolaStyleNG is a Nigerian ready-to-wear brand celebrating the richness of African
-          textiles — transformed into bold, modern fashion for women who wear their heritage with pride.
-        </p>
+        {/* Sub-copy + CTAs */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <motion.p
+            className="font-sans text-ivory/50 text-sm md:text-base max-w-xs leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            Nigerian ready-to-wear celebrating Adire, Ankara &amp; Asooke — bold African
+            heritage for the modern woman.
+          </motion.p>
 
-        <div className="flex flex-col sm:flex-row gap-4">
-          <a href="#collections" className="btn-primary">
-            Shop the Collection
-          </a>
-          <a href="#about" className="btn-outline">
-            Our Story
-          </a>
+          <motion.div
+            className="flex flex-col sm:flex-row gap-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 2.05, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <a href="#collections" className="btn-primary">
+              Shop the Collection
+            </a>
+            <a href="#about" className="btn-outline">
+              Our Story
+            </a>
+          </motion.div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ivory/30">
-        <span className="font-sans text-[10px] tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-ivory/30 to-transparent animate-pulse" />
-      </div>
+      {/* Bottom colour accent bar */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-adire via-ankara to-gold" />
+
+      {/* Scroll indicator — right side, vertical */}
+      <motion.div
+        className="absolute bottom-8 right-6 lg:right-12 flex flex-col items-center gap-2 text-ivory/25"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 2.4 }}
+      >
+        <div className="w-px h-10 bg-gradient-to-b from-transparent to-ivory/30 animate-pulse" />
+        <span
+          className="font-sans text-[9px] tracking-widest uppercase"
+          style={{ writingMode: 'vertical-lr' }}
+        >
+          Scroll
+        </span>
+      </motion.div>
     </section>
   )
 }
