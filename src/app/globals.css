@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-ankara text-ivory;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-28;
+  }
+
+  /* eyebrow label — override text color by pairing with text-* utility */
+  .eyebrow {
+    @apply text-xs font-sans tracking-widest uppercase text-ankara;
+  }
+
+  .heading-xl {
+    @apply font-serif text-5xl md:text-7xl lg:text-8xl leading-none;
+  }
+
+  .heading-lg {
+    @apply font-serif text-4xl md:text-5xl leading-tight text-ink;
+  }
+
+  .btn-primary {
+    @apply inline-block bg-ankara text-ivory font-sans text-xs tracking-widest uppercase
+           px-8 py-4 hover:bg-ankara-dark transition-colors duration-300 cursor-pointer;
+  }
+
+  /* For use on dark backgrounds */
+  .btn-outline {
+    @apply inline-block border border-ivory text-ivory font-sans text-xs tracking-widest uppercase
+           px-8 py-4 hover:bg-ivory hover:text-ink transition-colors duration-300 cursor-pointer;
+  }
+
+  /* For use on light/ivory backgrounds */
+  .btn-outline-dark {
+    @apply inline-block border border-ink text-ink font-sans text-xs tracking-widest uppercase
+           px-8 py-4 hover:bg-ink hover:text-ivory transition-colors duration-300 cursor-pointer;
+  }
+}
