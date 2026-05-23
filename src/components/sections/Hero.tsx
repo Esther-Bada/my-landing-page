@@ -66,7 +66,7 @@ export default function Hero() {
 
       {/* Eyebrow label */}
       <motion.p
-        className="eyebrow text-gold absolute top-28 left-6 lg:left-12"
+        className="eyebrow text-gold absolute top-24 md:top-28 left-6 lg:left-12"
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -75,10 +75,10 @@ export default function Hero() {
       </motion.p>
 
       {/* Main editorial headline */}
-      <div className="relative section-container pb-16 md:pb-28 pt-44">
+      <div className="relative section-container pb-32 md:pb-28 pt-28 md:pt-44">
         <h1
-          className="font-serif leading-[0.88] tracking-tight mb-14 select-none"
-          style={{ fontSize: 'clamp(52px, 9vw, 140px)' }}
+          className="font-serif leading-[0.9] tracking-tight mb-8 md:mb-14 select-none"
+          style={{ fontSize: 'clamp(34px, 10vw, 140px)' }}
         >
           {/* Line 1 — left aligned, ivory */}
           <span className="block text-left">
@@ -91,7 +91,7 @@ export default function Hero() {
         </h1>
 
         {/* Sub-copy + CTAs */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-8">
           <motion.p
             className="font-sans text-ivory/50 text-sm md:text-base max-w-xs leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
@@ -123,7 +123,7 @@ export default function Hero() {
 
       {/* Scroll indicator — right side, vertical */}
       <motion.div
-        className="absolute bottom-8 right-6 lg:right-12 flex flex-col items-center gap-2 text-ivory/25"
+        className="absolute bottom-8 right-6 lg:right-12 hidden md:flex flex-col items-center gap-2 text-ivory/25"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2.4 }}
